@@ -1,0 +1,708 @@
+/* =========================================
+   FourFriends Events — design tokens
+   ========================================= */
+:root {
+  --color-plum: #3b1f2b;
+  --color-plum-deep: #29151f;
+  --color-cream: #fbf4ec;
+  --color-sand: #f3e2d8;
+  --color-gold: #e2a33b;
+  --color-coral: #e8654a;
+  --color-ink: #241318;
+  --color-ink-muted: #79636b;
+  --color-white: #ffffff;
+  --color-border: #e7d6cb;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  --shadow-md: 0 12px 32px rgba(36, 19, 24, 0.12);
+  --shadow-lg: 0 24px 60px rgba(36, 19, 24, 0.18);
+
+  --container-max: 1180px;
+  --transition: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+p {
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+}
+
+.eyebrow--center {
+  text-align: center;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.section-title--center {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14.5px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--color-coral);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background: #d8533b;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: rgba(251, 244, 236, 0.5);
+  color: var(--color-cream);
+}
+
+.btn--ghost:hover {
+  background: rgba(251, 244, 236, 0.12);
+}
+
+/* =========================================
+   Header / nav
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 244, 236, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-plum);
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.logo__text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.logo__text small {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.nav a:not(.nav__cta):hover {
+  color: var(--color-coral);
+}
+
+.nav__cta {
+  background: var(--color-plum);
+  color: var(--color-cream) !important;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.nav__cta:hover {
+  background: var(--color-plum-deep);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--color-ink);
+  border-radius: 2px;
+}
+
+/* =========================================
+   Hero
+   ========================================= */
+.hero {
+  position: relative;
+  background: linear-gradient(160deg, var(--color-plum) 0%, var(--color-plum-deep) 100%);
+  color: var(--color-cream);
+  padding: 96px 0 140px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -100px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 163, 59, 0.35), transparent 70%);
+  filter: blur(10px);
+}
+
+.hero__shape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 80px;
+  background: var(--color-cream);
+  clip-path: polygon(0 100%, 100% 100%, 100% 35%, 0 100%);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.hero .eyebrow {
+  color: var(--color-gold);
+}
+
+.hero__title {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.hero__subtitle {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: rgba(251, 244, 236, 0.82);
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.hero__crew {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.hero__crew li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(251, 244, 236, 0.85);
+}
+
+.hero__crew img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(251, 244, 236, 0.5);
+}
+
+/* =========================================
+   Team
+   ========================================= */
+.team {
+  padding: 100px 0 80px;
+}
+
+.team__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.team-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition);
+  padding-bottom: 24px;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+}
+
+.team-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.team-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 20px 24px 4px;
+}
+
+.team-card__role {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-coral);
+  margin: 0 24px 10px;
+}
+
+.team-card__bio {
+  font-size: 13.5px;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+  margin: 0 24px;
+}
+
+/* =========================================
+   Services
+   ========================================= */
+.services {
+  padding: 80px 0;
+  background: var(--color-sand);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.service-card__icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.service-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-size: 13.5px;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+
+/* =========================================
+   Portfolio
+   ========================================= */
+.portfolio {
+  padding: 100px 0 80px;
+}
+
+.portfolio__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.portfolio__grid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition);
+}
+
+.portfolio__grid img:hover {
+  transform: scale(1.02);
+}
+
+/* =========================================
+   Booking
+   ========================================= */
+.booking {
+  padding: 90px 0 110px;
+  background: var(--color-sand);
+}
+
+.booking__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.booking__text {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+  margin: 20px 0 32px;
+  max-width: 420px;
+}
+
+.booking__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14.5px;
+}
+
+.booking__contacts a:hover {
+  color: var(--color-coral);
+}
+
+.booking-form {
+  position: relative;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 40px;
+}
+
+.booking-form h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.booking-form__ticket-notch {
+  position: relative;
+  height: 0;
+  border-top: 2px dashed var(--color-border);
+  margin: 22px 0 24px;
+}
+
+.booking-form__ticket-notch::before,
+.booking-form__ticket-notch::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-sand);
+}
+
+.booking-form__ticket-notch::before {
+  left: -34px;
+}
+
+.booking-form__ticket-notch::after {
+  right: -34px;
+}
+
+.booking-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 400;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  transition: border-color var(--transition);
+  resize: vertical;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  border-color: var(--color-coral);
+}
+
+.booking-form__submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.booking-form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.booking-form__status {
+  margin-top: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  min-height: 18px;
+}
+
+.booking-form__status.is-success {
+  color: #2e7d4f;
+}
+
+.booking-form__status.is-error {
+  color: var(--color-coral);
+}
+
+.booking-form__fineprint {
+  margin-top: 16px;
+  font-size: 11.5px;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+
+/* Honeypot field — visually hidden, still reachable/fillable by bots */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.site-footer {
+  background: var(--color-plum-deep);
+  color: rgba(251, 244, 236, 0.7);
+  padding: 32px 0;
+}
+
+.site-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.site-footer__crew {
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+/* =========================================
+   Responsive
+   ========================================= */
+@media (max-width: 1024px) {
+  .team__grid,
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .booking__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero__title {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    position: fixed;
+    top: 84px;
+    left: 0;
+    right: 0;
+    background: var(--color-cream);
+    border-bottom: 1px solid var(--color-border);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 24px 20px;
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--transition), opacity var(--transition);
+  }
+
+  .nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav__cta {
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .portfolio__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding: 64px 0 110px;
+  }
+
+  .hero__title {
+    font-size: 36px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .team__grid,
+  .services__grid,
+  .portfolio__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .booking-form {
+    padding: 28px 22px;
+  }
+
+  .booking-form__ticket-notch::before,
+  .booking-form__ticket-notch::after {
+    display: none;
+  }
+
+  .site-footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
